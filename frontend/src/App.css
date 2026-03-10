@@ -1,0 +1,179 @@
+/* ═══════════════════════════════════════════════════
+   App Shell — Clean, Warm, Alive
+   ═══════════════════════════════════════════════════ */
+
+.boot-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+.boot-icon {
+  color: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Top Bar ─── */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 56px;
+  background: rgba(12, 15, 26, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: transform var(--dur) var(--ease-spring);
+}
+
+.brand-mark:hover {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.brand-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+
+.status-dot svg {
+  display: none;
+}
+
+.status-dot.on {
+  background: var(--tier-s);
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.5);
+}
+
+.status-dot.off {
+  background: var(--danger);
+  box-shadow: 0 0 6px rgba(248, 113, 113, 0.5);
+}
+
+/* Actions */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--dur) var(--ease);
+}
+
+.top-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.top-btn:active {
+  transform: scale(0.96);
+}
+
+.top-btn.run {
+  color: #fff;
+  background: var(--accent);
+  padding: 7px 16px;
+}
+
+.top-btn.run:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.top-btn.run:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.top-btn.run.running {
+  background: var(--accent-muted);
+  color: var(--accent-hover);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.top-btn.logout:hover {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* ─── Content ─── */
+.main-content {
+  flex: 1;
+  padding: 28px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 0 14px;
+  }
+
+  .main-content {
+    padding: 20px 14px;
+  }
+
+  .brand-name {
+    display: none;
+  }
+
+  .top-btn span {
+    display: none;
+  }
+
+  .top-btn {
+    padding: 7px;
+  }
+
+  .top-btn.run {
+    padding: 7px 10px;
+  }
+}

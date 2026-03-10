@@ -1,0 +1,36 @@
+# Dependencies
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+node_modules/
+
+# Credentials & Sessions (NEVER commit these)
+.env
+*.session
+*.session-shm
+*.session-wal
+docs/credentials.md
+*.pdf
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build output
+frontend/dist/
+frontend/build/

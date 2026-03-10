@@ -1,0 +1,304 @@
+/* ═══════════════════════════════════════════════════
+   Setup Wizard — Warm & Inviting
+   ═══════════════════════════════════════════════════ */
+
+.setup-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+.setup-card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--r-xl);
+    padding: 44px 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.setup-logo {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.logo-circle {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: transform var(--dur-slow) var(--ease-spring);
+}
+
+.logo-circle:hover {
+    transform: rotate(-10deg) scale(1.05);
+}
+
+.setup-logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.setup-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Progress Track */
+.progress-track {
+    position: relative;
+    height: 2px;
+    background: var(--border-default);
+    margin-bottom: 44px;
+}
+
+.progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #8b5cf6);
+    transition: width 0.5s var(--ease);
+}
+
+.progress-steps {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.marker-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 2px solid var(--border-default);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all var(--dur-slow);
+}
+
+.marker-label {
+    position: absolute;
+    top: 26px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition: color var(--dur);
+}
+
+.progress-marker.reached .marker-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.progress-marker.reached .marker-label {
+    color: var(--text-primary);
+}
+
+/* Step Content */
+.step-content h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.step-help {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 22px;
+}
+
+.step-help a {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.field input {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-default);
+    border-radius: var(--r-sm);
+    font-size: 0.95rem;
+    transition: border-color var(--dur);
+}
+
+.field input:focus {
+    border-color: var(--accent);
+}
+
+.field input::placeholder {
+    color: var(--text-ghost);
+}
+
+.field-with-toggle {
+    position: relative;
+}
+
+.field-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    padding: 4px;
+    transition: color var(--dur);
+}
+
+.field-toggle:hover {
+    color: var(--text-primary);
+}
+
+.setup-error {
+    color: var(--danger);
+    font-size: 0.85rem;
+    background: var(--danger-bg);
+    padding: 10px 14px;
+    border-radius: var(--r-xs);
+    margin-bottom: 16px;
+    border: 1px solid rgba(248, 113, 113, 0.2);
+}
+
+.setup-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, var(--accent), #7c3aed);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    transition: all var(--dur) var(--ease);
+}
+
+.setup-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.setup-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.setup-btn:active {
+    transform: translateY(0);
+}
+
+/* Done Step */
+.done-content {
+    text-align: center;
+}
+
+.done-check {
+    display: inline-flex;
+    margin-bottom: 20px;
+}
+
+.check-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--tier-s);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: popIn 0.4s var(--ease-spring) both;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.done-content h2 {
+    font-size: 1.35rem;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.done-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.tip-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-subtle);
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+}
+
+.cmd-block {
+    display: block;
+    background: var(--bg-base);
+    padding: 14px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border-default);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--tier-s);
+    margin-bottom: 16px;
+}
