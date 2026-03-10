@@ -24,7 +24,7 @@ A fast, self-hosted job-hunting pipeline that monitors your Telegram groups, ins
 
 1. Clone the repository and navigate to the directory:
    ```bash
-   git clone https://github.com/yourusername/TeleScout.git
+   git clone https://github.com/ahmedss33/TeleScout.git
    cd TeleScout
    ```
 
